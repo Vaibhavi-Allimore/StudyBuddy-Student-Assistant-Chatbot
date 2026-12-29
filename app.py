@@ -1,4 +1,3 @@
-
 import streamlit as st
 
 from chatbot.response import get_response
@@ -197,6 +196,10 @@ with chat_tab:
         "computers and technology."
     )
 
+    # Keep suggested questions separate from the text input
+    if "pending_question" not in st.session_state:
+        st.session_state.pending_question = None
+
     # Suggested questions
     st.markdown("### 💡 Suggested questions")
 
@@ -204,54 +207,36 @@ with chat_tab:
 
     with col1:
 
-        if st.button(
-            "🐍 What is Python?",
-            use_container_width=True
-        ):
-            st.session_state["chat_input"] = "What is Python?"
-            st.rerun()
+        if st.button("🐍 What is Python?", use_container_width=True):
+            st.session_state.pending_question = "What is Python?"
 
-        if st.button(
-            "🌐 What is HTML?",
-            use_container_width=True
-        ):
-            st.session_state["chat_input"] = "What is HTML?"
-            st.rerun()
+        if st.button("🌐 What is HTML?", use_container_width=True):
+            st.session_state.pending_question = "What is HTML?"
 
     with col2:
 
-        if st.button(
-            "🗄️ What is DBMS?",
-            use_container_width=True
-        ):
-            st.session_state["chat_input"] = "What is DBMS?"
-            st.rerun()
+        if st.button("🗄️ What is DBMS?", use_container_width=True):
+            st.session_state.pending_question = "What is DBMS?"
 
-        if st.button(
-            "🤖 What is AI?",
-            use_container_width=True
-        ):
-            st.session_state["chat_input"] = "What is AI?"
-            st.rerun()
+        if st.button("🤖 What is AI?", use_container_width=True):
+            st.session_state.pending_question = "What is AI?"
 
     st.divider()
 
     # Conversation area
     st.markdown("### 💬 Conversation")
 
-    # Display only current session messages
     for message in st.session_state.messages:
-
         with st.chat_message(message["role"]):
             st.write(message["content"])
 
-    # Chat input form
+    # Text input uses a separate key from suggested questions
     with st.form("chat_form", clear_on_submit=True):
 
         user_question = st.text_input(
             "Ask StudyBuddy anything",
             placeholder="Type your question here...",
-            key="chat_input"
+            key="chat_input_box"
         )
 
         send_button = st.form_submit_button(
@@ -259,47 +244,52 @@ with chat_tab:
             use_container_width=True
         )
 
-    if send_button:
+    # Decide which question should be processed
+    question_to_process = None
 
-        if user_question.strip():
+    if st.session_state.pending_question is not None:
+        question_to_process = st.session_state.pending_question
+        st.session_state.pending_question = None
 
-            # Generate chatbot answer
-            answer = get_response(
-                user_question,
-                st.session_state.chat_history
-            )
+    elif send_button:
+        question_to_process = user_question.strip()
 
-            # Save user message in current session
-            st.session_state.messages.append({
-                "role": "user",
-                "content": user_question
-            })
+    # Generate and save the answer
+    if question_to_process:
 
-            st.session_state.chat_history.append({
-                "role": "user",
-                "content": user_question
-            })
+        answer = get_response(
+            question_to_process,
+            st.session_state.chat_history
+        )
 
-            save_message("user", user_question)
+        st.session_state.messages.append({
+            "role": "user",
+            "content": question_to_process
+        })
 
-            # Save assistant answer
-            st.session_state.messages.append({
-                "role": "assistant",
-                "content": answer
-            })
+        st.session_state.chat_history.append({
+            "role": "user",
+            "content": question_to_process
+        })
 
-            st.session_state.chat_history.append({
-                "role": "assistant",
-                "content": answer
-            })
+        save_message("user", question_to_process)
 
-            save_message("assistant", answer)
+        st.session_state.messages.append({
+            "role": "assistant",
+            "content": answer
+        })
 
-            st.rerun()
+        st.session_state.chat_history.append({
+            "role": "assistant",
+            "content": answer
+        })
 
-        else:
+        save_message("assistant", answer)
 
-            st.warning("Please enter a question!")
+        st.rerun()
+
+    elif send_button:
+        st.warning("Please enter a question!")
 
 
 # -----------------------------------
