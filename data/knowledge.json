@@ -1,0 +1,80 @@
+
+{
+  "questions": [
+    {
+      "question": "What is Python programming language coding software development learn to code",
+      "keywords": ["python", "programming language"],
+      "answer": "Python is a beginner-friendly programming language. It is used to build websites, applications, automation tools and AI projects."
+    },
+    {
+      "question": "What is Java?",
+      "keywords": ["java", "java language"],
+      "answer": "Java is a programming language used to build desktop applications, Android apps and enterprise software."
+    },
+    {
+      "question": "What is SQL?",
+      "keywords": ["sql", "database query"],
+      "answer": "SQL stands for Structured Query Language. It helps us store, retrieve and manage information in databases."
+    },
+    {
+      "question": "What is DBMS?",
+      "keywords": ["dbms", "database management"],
+      "answer": "DBMS stands for Database Management System. It is software used to store, organize and manage data."
+    },
+    {
+      "question": "What is AI artificial intelligence intelligent machines",
+      "keywords": ["ai", "artificial intelligence"],
+      "answer": "AI stands for Artificial Intelligence. It helps computers perform tasks that normally require human intelligence."
+    },
+    {
+      "question": "What is machine learning?",
+      "keywords": ["machine learning", "ml"],
+      "answer": "Machine Learning is a part of AI that allows computers to learn patterns from data and make predictions."
+    },
+    {
+      "question": "What is HTML hypertext markup language web page structure",
+      "keywords": ["html", "hypertext markup language"],
+      "answer": "HTML stands for HyperText Markup Language. It is used to create the structure of web pages."
+    },
+    {
+      "question": "What is CSS?",
+      "keywords": ["css", "cascading style sheets"],
+      "answer": "CSS stands for Cascading Style Sheets. It controls the colours, fonts, spacing and appearance of websites."
+    },
+    {
+      "question": "What is JavaScript?",
+      "keywords": ["javascript", "js"],
+      "answer": "JavaScript is a programming language used to make websites interactive and dynamic."
+    },
+    {
+      "question": "What is a computer network?",
+      "keywords": ["computer network", "networking"],
+      "answer": "A computer network is a group of connected computers that share information and resources."
+    },
+    {
+      "question": "What is an operating system?",
+      "keywords": ["operating system", "os"],
+      "answer": "An operating system is system software that manages computer hardware and software. Examples include Windows, Linux and macOS."
+    },
+    {
+      "question": "What is an algorithm?",
+      "keywords": ["algorithm", "steps"],
+      "answer": "An algorithm is a step-by-step procedure used to solve a particular problem."
+    },
+    {
+      "question": "What is a database?",
+      "keywords": ["database", "data storage"],
+      "answer": "A database is an organized collection of information that can be stored, accessed and managed easily."
+    },
+    {
+      "question": "What is cybersecurity?",
+      "keywords": ["cybersecurity", "cyber security"],
+      "answer": "Cybersecurity is the practice of protecting computers, networks and data from digital attacks."
+    },
+    {
+      "question": "What is cloud computing?",
+      "keywords": ["cloud computing", "cloud"],
+      "answer": "Cloud computing allows people to use computing services such as storage and software over the internet."
+    }
+  ]
+}
